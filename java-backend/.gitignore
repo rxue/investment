@@ -33,3 +33,6 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Frontend build output ###
+rest-api/src/main/resources/static/
