@@ -1,10 +1,5 @@
-# Core Java Vol. II
-## Chapter 4. Networking
-### 4.4 The Http Client
-#### 4.4.1 `The HttpClient` Class
-> This is a common pattern for constructing *immutable objects*.
-
-Comment: the *immutable objects* is thread-safe
+# Critial Questions
+## 20261124 which package should DTO belong to in a classic DDD project
 
 # Practical Tips
 ## Mistakes
@@ -42,6 +37,7 @@ When double would be fine: if this rate were only ever used for display/estimati
 Recommendation: revert the return type of fetchFXRateFromEuro (and FxRate.value) to BigDecimal, matching the codebase's existing convention, and drop the now-genuinely-needed MathContext/BigDecimal imports back into real use (e.g., observations.path(...).get(0).decimalValue()).
 ```
 Collectors.toMap and toUnmodifiableMap does not accept neither null key nor null value input
+# Development Diary
 ## OAuth2
 I asked: is OAuth2 3rd-party authentication?
 Answer: no, it is not 3rd-party authentication but 3rd-party authorization (delegated access)
@@ -51,4 +47,8 @@ Answer: no, it is not 3rd-party authentication but 3rd-party authorization (dele
 # Work notes
 ## 20261120
 `originalPrice.divide(fxRateSeries.get(date)` encounters `ArithmeticException`
+## 20261129
+### Java 17 features: classes extending or implementing `sealed class/interface` outside the sealed class itself has to be added to the `permits`
+### IMPORTANT code review comment on the core module
+Currently in the core module, the transaction and fetch has strong dependency on the Yahoo ticker symbol, which is a tight coupling problem. This will cause difficult maintence of the core module in the long term
 
