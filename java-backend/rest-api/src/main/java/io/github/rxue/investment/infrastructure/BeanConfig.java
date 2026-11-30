@@ -1,6 +1,9 @@
 package io.github.rxue.investment.infrastructure;
 
 import io.github.rxue.investment.returns.ReturnCalculator;
+import io.github.rxue.investment.transaction.Loader;
+import io.github.rxue.investment.transaction.SecurityRepository;
+import io.github.rxue.investment.transaction.op.OPTransactionLoader;
 import io.github.rxue.investmentutility.marketquote.QuoteFetcher;
 import io.github.rxue.investmentutility.marketquote.yahoofinance.YahooFinanceQuoteFetcher;
 import io.github.rxue.investmentutility.v2.marketquote.PriceSeriesFetcher;
@@ -40,5 +43,10 @@ public class BeanConfig {
     @Bean
     public ReturnCalculator cumulativeReturnCalculator() {
         return new ReturnCalculator();
+    }
+
+    @Bean
+    public Loader transactionLoader() {
+        return new OPTransactionLoader(new SecurityRepository());
     }
 }
