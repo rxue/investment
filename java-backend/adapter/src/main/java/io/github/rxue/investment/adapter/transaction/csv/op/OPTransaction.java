@@ -4,7 +4,6 @@ package io.github.rxue.investment.adapter.transaction.csv.op;
 
 import io.github.rxue.investmentutility.vo.bankaccount.transaction.*;
 import io.github.rxue.investmentutility.vo.bankaccount.transaction.Deposit;
-import io.github.rxue.investmentutility.vo.bankaccount.transaction.Transaction;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
