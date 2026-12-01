@@ -45,7 +45,11 @@ solution: `onChange` event from React
 ##### [share the state between components with *props*](https://www.youtube.com/watch?v=TtPXvEcE11E&t=8694s)
 #### [demo: remove text after clicking the send button](https://www.youtube.com/watch?v=TtPXvEcE11E&t=9024s)
 ##### [controlled inputs](https://www.youtube.com/watch?v=TtPXvEcE11E&t=9035s)
+
 # Lesson 4: CSS with React, Hook, Finish Chatbot Project (20261122)
+## CSS (20261130)
+### [`className` in React is the `class` in html](https://www.youtube.com/watch?v=TtPXvEcE11E&t=9943s)
+
 ## [Demo: Auto Scrolling feature implementation](https://www.youtube.com/watch?v=TtPXvEcE11E&t=12876s)
 ### [Hooks: a key feature of React](https://www.youtube.com/watch?v=TtPXvEcE11E&t=12916s) - insert React features into our component
 Typically used to implement the auto-scrolling feature of the Chatbot
