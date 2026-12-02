@@ -23,6 +23,11 @@ In Spring's official documentation, it was written that Spring is an *IoC (inver
 ```
 Among them the key contract item (provision) is the second, i.e. *equal* objects must have equal *hash codes*
 
+**Practical tip**
+The `Objects` class has a static method that takes an arbitrary number of objects and returns a hash code for them - `int hash(Object... values)`. But note that the implementation entails array creation to pass a variable number of arguments, as well as boxing and unboxing if any of the arguments are of primitive type =>
+* `Objects.hash` has bad performance
+* so `Objects.hash` can be used only to scenarios where performance is not critical
+
 # Chapter 3 Methods Common to All Objects
 ## Item 13: Override clone judiciously
 > **A better approach to object copying is to provide a *copy constructor* or *copy factory***.
