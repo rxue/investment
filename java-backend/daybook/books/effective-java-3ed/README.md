@@ -21,6 +21,8 @@ In Spring's official documentation, it was written that Spring is an *IoC (inver
 * If two objects are *equal* according to the `equals`(Object) method, then calling hashCode on the two objects must produce the same integer result.
 * If two objects are unequal according to the equals(Object) method, it is not required that calling hashCode on each of the objects must produce distinct results. However, the programmer should be aware that producing distinct results for unequal objects may improve the performance of hash tables
 ```
+Among them the key contract item (provision) is the second, i.e. *equal* objects must have equal *hash codes*
+
 # Chapter 3 Methods Common to All Objects
 ## Item 13: Override clone judiciously
 > **A better approach to object copying is to provide a *copy constructor* or *copy factory***.
