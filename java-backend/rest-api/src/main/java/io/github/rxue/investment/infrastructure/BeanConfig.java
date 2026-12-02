@@ -1,5 +1,7 @@
 package io.github.rxue.investment.infrastructure;
 
+import io.github.rxue.investment.domain.holdings.HoldingsRepository;
+import io.github.rxue.investment.portfolio.holdings.HoldingsGenerator;
 import io.github.rxue.investment.returns.ReturnCalculator;
 import io.github.rxue.investment.transaction.Loader;
 import io.github.rxue.investment.transaction.SecurityRepository;
@@ -48,5 +50,21 @@ public class BeanConfig {
     @Bean
     public Loader transactionLoader() {
         return new OPTransactionLoader(new SecurityRepository());
+    }
+
+    @Bean
+    public HoldingsGenerator holdingsGenerator() {
+        HttpClient httpClient = HttpClient.newBuilder()
+                .cookieHandler(new CookieManager(null, CookiePolicy.ACCEPT_ALL))
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .connectTimeout(Duration.ofSeconds(10))
+                .build();
+        QuoteFetcher quoteFetcher = new YahooFinanceQuoteFetcher(httpClient, "EURO");
+        return new HoldingsGenerator(quoteFetcher);
+    }
+
+    @Bean
+    public HoldingsRepository holdingsRepository() {
+        return new InMemoryHoldingsRepository();
     }
 }

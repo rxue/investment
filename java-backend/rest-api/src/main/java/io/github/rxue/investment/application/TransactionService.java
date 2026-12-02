@@ -15,6 +15,7 @@ import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
 @Service
 public class TransactionService {
     private final Loader transactionloader;
@@ -22,7 +23,7 @@ public class TransactionService {
         this.transactionloader = transactionloader;
     }
 
-    public List<TransactionDTO> add(List<MultipartFile> transactionFiles) {
+    public List<Transaction> add(List<MultipartFile> transactionFiles) {
         List<Transaction> transactions = new ArrayList<>();
         for (MultipartFile transactionFile: transactionFiles) {
             try(InputStream in = transactionFile.getInputStream()) {
@@ -31,11 +32,9 @@ public class TransactionService {
                 throw new UncheckedIOException(e);
             }
         }
-        return transactions.stream()
-                .map(this::toTransactionDTO)
-                .toList();
+        return Collections.unmodifiableList(transactions);
     }
-    private TransactionDTO toTransactionDTO(Transaction transaction) {
+    public static TransactionDTO toTransactionDTO(Transaction transaction) {
         String type = switch (transaction) {
             case Trade t -> "Trade";
             case Dividend d -> "Dividend";

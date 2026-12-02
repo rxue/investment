@@ -2,7 +2,7 @@ package io.github.rxue.investment.financialstatement.notes;
 
 import io.github.rxue.investment.portfolio.holdings.Holdings;
 import io.github.rxue.investment.portfolio.holdings.MetricValuesBuildersDirector;
-import io.github.rxue.investmentutility.lotsmatching.OpenLots;
+import io.github.rxue.investment.lotsmatching.OpenLots;
 import io.github.rxue.investmentutility.marketquote.yahoofinance.YahooFinanceQuoteFetcher;
 import io.github.rxue.investmentutility.vo.Metric;
 

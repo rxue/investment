@@ -1,6 +1,6 @@
 package io.github.rxue.investment.financialstatement.balancesheet;
 
-import io.github.rxue.investmentutility.lotsmatching.OpenLots;
+import io.github.rxue.investment.lotsmatching.OpenLots;
 import io.github.rxue.investmentutility.vo.bankaccount.transaction.Transaction;
 
 import java.math.BigDecimal;

@@ -1,7 +1,7 @@
 package io.github.rxue.investment.interfaces.web;
 
+import io.github.rxue.investment.application.HoldingsService;
 import io.github.rxue.investment.application.TransactionDTO;
-import io.github.rxue.investment.application.TransactionService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestPart;
@@ -13,14 +13,14 @@ import java.util.List;
 @RestController
 @RequestMapping("/transactions")
 class TransactionController {
-    private final TransactionService transactionService;
+    private final HoldingsService holdingsService;
 
-    public TransactionController(TransactionService transactionService) {
-        this.transactionService = transactionService;
+    public TransactionController(HoldingsService holdingsService) {
+        this.holdingsService = holdingsService;
     }
 
     @PostMapping
     public List<TransactionDTO> add(@RequestPart("files") List<MultipartFile> files) {
-        return transactionService.add(files);
+        return holdingsService.uploadAndGenerateHoldings(files);
     }
 }

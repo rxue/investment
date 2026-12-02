@@ -1,6 +1,6 @@
 package io.github.rxue.investment.financialstatement;
 
-import io.github.rxue.investmentutility.lotsmatching.SellMatches;
+import io.github.rxue.investment.lotsmatching.SellMatches;
 import io.github.rxue.investmentutility.vo.bankaccount.transaction.Dividend;
 import io.github.rxue.investmentutility.vo.bankaccount.transaction.Expense;
 import io.github.rxue.investmentutility.vo.bankaccount.transaction.Period;

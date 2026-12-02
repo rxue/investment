@@ -1,7 +1,7 @@
 package io.github.rxue.investment.financialstatement.balancesheet;
 
-import io.github.rxue.investmentutility.lotsmatching.SellMatches;
-import io.github.rxue.investmentutility.lotsmatching.TradeMatchResult;
+import io.github.rxue.investment.lotsmatching.SellMatches;
+import io.github.rxue.investment.lotsmatching.TradeMatchResult;
 import io.github.rxue.investmentutility.vo.bankaccount.transaction.Deposit;
 import io.github.rxue.investmentutility.vo.bankaccount.transaction.TransactionList;
 

@@ -5,13 +5,9 @@ import com.github.freva.asciitable.Column;
 import com.github.freva.asciitable.ColumnData;
 import io.github.rxue.investment.adapter.Account;
 import io.github.rxue.investment.adapter.CSVTransactionLoader;
-import io.github.rxue.investment.portfolio.holdings.HoldingMetric;
-import io.github.rxue.investment.portfolio.holdings.Holdings;
-import io.github.rxue.investment.portfolio.holdings.MetricValuesBuildersDirector;
-import io.github.rxue.investment.portfolio.holdings.Summary;
-import io.github.rxue.investmentutility.lotsmatching.OpenLots;
-import io.github.rxue.investmentutility.lotsmatching.TradeMatcher;
-import io.github.rxue.investmentutility.marketquote.QuoteMetric;
+import io.github.rxue.investment.portfolio.holdings.*;
+import io.github.rxue.investment.lotsmatching.MatchableTrade;
+import io.github.rxue.investment.transaction.Trade.Action;
 import io.github.rxue.investmentutility.marketquote.yahoofinance.YahooFinanceQuoteFetcher;
 import io.github.rxue.investmentutility.vo.Metric;
 import io.github.rxue.investmentutility.vo.MetricValues;
@@ -30,9 +26,9 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.Callable;
-import java.util.stream.Collectors;
 
 import static io.github.rxue.investment.Util.toBaseUnit;
+import static io.github.rxue.investment.Util.toMetrics;
 
 
 @Command(name = "holdings", description = "Fetch holdings from a given csv file or directory storing csv files",
@@ -56,21 +52,19 @@ public class HoldingsCommand implements Callable<Integer> {
         Account account = Account.valueOf(accountName);
         CSVTransactionLoader transactionLoader = new CSVTransactionLoader(account, Path.of(csvFileOrDirectoryPath));
         List<Transaction> transactions = transactionLoader.load().transactionList();
-        List<Trade> trades = transactions.stream()
-                .filter(Trade.class::isInstance)
-                .map(Trade.class::cast)
-                .toList();
         HttpClient httpClient = HttpClient.newBuilder()
                 .cookieHandler(new CookieManager(null, CookiePolicy.ACCEPT_ALL))
                 .followRedirects(HttpClient.Redirect.NORMAL)
                 .connectTimeout(Duration.ofSeconds(10))
                 .build();
-        MetricValuesBuildersDirector director = new MetricValuesBuildersDirector(new YahooFinanceQuoteFetcher(httpClient,"EUR"));
-        SequencedSet<Metric> metrics = getMetrics(metricNames);
-        List<OpenLots> openLotsList = new TradeMatcher()
-                .matchInFIFO(trades)
-                .openLotsList();
-        Holdings holdings = director.construct(metrics, openLotsList);
+        SequencedSet<Metric> metrics = toMetrics(metricNames);
+        List<MatchableTrade> trades = transactions.stream()
+                .filter(Trade.class::isInstance)
+                .map(Trade.class::cast)
+                .map(tr -> new MatchableTrade(tr.date(), Action.valueOf(tr.action().name()), tr.securityId(), tr.shareAmount(), tr.cents()))
+                .toList();
+        Holdings holdings = new HoldingsGenerator(new YahooFinanceQuoteFetcher(httpClient,"EUR"))
+                .generate(metrics, trades);
         List<MetricValues> metricValuesList = holdings.rows();
         printMetricValues(metrics, metricValuesList);
         printSummary(holdings.summary());
@@ -98,26 +92,5 @@ public class HoldingsCommand implements Callable<Integer> {
         if (totalMarketValue != null)
             System.out.println("Total market value in report currency: " + totalMarketValue);
 
-    }
-
-    private static SequencedSet<Metric> getMetrics(String metricNames) {
-        return Arrays.stream(metricNames.split(","))
-                .map(HoldingsCommand::toMetric)
-                .collect(Collectors.toCollection(LinkedHashSet::new));
-    }
-
-    private static Metric toMetric(String name) {
-        Optional<HoldingMetric> holdingMetricOptional = Arrays.stream(HoldingMetric.values())
-                .filter(m -> m.name().equals(name))
-                .findFirst();
-        if (holdingMetricOptional.isPresent())
-            return holdingMetricOptional.get();
-        return toQuoteMetric(name);
-    }
-    static QuoteMetric toQuoteMetric(String name) {
-        return Arrays.stream(QuoteMetric.values())
-                .filter(m -> m.name().equals(name))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Unknown metric: " + name));
     }
 }

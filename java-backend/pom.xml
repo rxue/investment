@@ -12,6 +12,7 @@
     <modules>
         <module>core</module>
         <module>adapter</module>
+        <module>transaction-loader</module>
         <module>cli</module>
         <module>rest-api</module>
     </modules>
@@ -27,6 +28,11 @@
             <dependency>
                 <groupId>io.github.rxue.investment</groupId>
                 <artifactId>core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.rxue.investment</groupId>
+                <artifactId>transaction-loader</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

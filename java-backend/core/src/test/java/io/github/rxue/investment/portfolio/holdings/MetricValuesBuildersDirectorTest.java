@@ -1,7 +1,8 @@
 package io.github.rxue.investment.portfolio.holdings;
 
-import io.github.rxue.investmentutility.lotsmatching.OpenLots;
-import io.github.rxue.investmentutility.lotsmatching.TradeMatcher;
+import io.github.rxue.investment.lotsmatching.MatchableTrade;
+import io.github.rxue.investment.lotsmatching.OpenLots;
+import io.github.rxue.investment.lotsmatching.TradeMatcher;
 import io.github.rxue.investmentutility.marketquote.QuoteFetcher;
 import io.github.rxue.investmentutility.marketquote.QuoteMetric;
 import io.github.rxue.investmentutility.vo.Metric;
@@ -14,7 +15,7 @@ import java.util.*;
 
 import static io.github.rxue.investment.portfolio.holdings.HoldingMetric.COST;
 import static io.github.rxue.investment.portfolio.holdings.HoldingMetric.POSITION;
-import static io.github.rxue.investmentutility.vo.bankaccount.transaction.Action.BUY;
+import static io.github.rxue.investment.transaction.Trade.Action.BUY;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -33,7 +34,7 @@ public class MetricValuesBuildersDirectorTest {
     @Test
     public void construct_withoutQuoteMetrics_doesNotFetchQuotes() {
         List<OpenLots> openLotsList = new TradeMatcher()
-                .matchInFIFO(List.of(new Trade(LocalDate.of(2025, 5, 1), BUY, "PFE", 10, 16000)))
+                .matchInFIFO(List.of(new MatchableTrade(LocalDate.of(2025, 5, 1), BUY, "PFE", 10, 16000)))
                 .openLotsList();
         SequencedSet<Metric> metrics = new LinkedHashSet<>();
         metrics.add(POSITION);

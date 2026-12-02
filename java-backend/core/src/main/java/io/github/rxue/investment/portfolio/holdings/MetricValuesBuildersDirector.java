@@ -1,7 +1,7 @@
 package io.github.rxue.investment.portfolio.holdings;
 
 
-import io.github.rxue.investmentutility.lotsmatching.OpenLots;
+import io.github.rxue.investment.lotsmatching.OpenLots;
 import io.github.rxue.investmentutility.marketquote.QuoteFetcher;
 import io.github.rxue.investmentutility.marketquote.QuoteMetric;
 import io.github.rxue.investmentutility.vo.Metric;
