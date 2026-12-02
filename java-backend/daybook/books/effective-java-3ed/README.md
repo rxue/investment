@@ -13,6 +13,14 @@ In Spring's official documentation, it was written that Spring is an *IoC (inver
 * avoid by using *static factory methods*, e.g. `Boolean.valueOf(String)` instead of `new Boolean`
 * in the code example, `String.matches` is not suitable when this is called repeatedly over thousands of times or even more since the `matches` method creates `new Pattern` each time it is called. I made this mistake and fixed it in this commit: https://github.com/rxue/investment/issues/25
 
+## Item 10: Obey the general contract when overriding `equals`
+## Item 11: Always override `hashCode` when overriding `equals` (20261202)
+**Contract, adapted from the `Object` specification**
+```
+* When the hashCode method is invoked on an object repeatedly during an execution of an application, it must consistently return the same value, provided no information used in equals comparisons is modified. This value need not remain consistent from one execution of an application to another.
+* If two objects are *equal* according to the `equals`(Object) method, then calling hashCode on the two objects must produce the same integer result.
+* If two objects are unequal according to the equals(Object) method, it is not required that calling hashCode on each of the objects must produce distinct results. However, the programmer should be aware that producing distinct results for unequal objects may improve the performance of hash tables
+```
 # Chapter 3 Methods Common to All Objects
 ## Item 13: Override clone judiciously
 > **A better approach to object copying is to provide a *copy constructor* or *copy factory***.
