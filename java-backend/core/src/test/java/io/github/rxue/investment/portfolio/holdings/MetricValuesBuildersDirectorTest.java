@@ -7,7 +7,6 @@ import io.github.rxue.investmentutility.marketquote.QuoteFetcher;
 import io.github.rxue.investmentutility.marketquote.QuoteMetric;
 import io.github.rxue.investmentutility.vo.Metric;
 import io.github.rxue.investmentutility.vo.MetricValues;
-import io.github.rxue.investmentutility.vo.bankaccount.transaction.Trade;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -19,7 +18,7 @@ import static io.github.rxue.investment.transaction.Trade.Action.BUY;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
-public class MetricValuesBuildersDirectorTest {
+public class  MetricValuesBuildersDirectorTest {
     private static final QuoteFetcher FAILING_QUOTE_FETCHER = new QuoteFetcher() {
         @Override
         public List<MetricValues> fetchAll(SequencedSet<String> securityIds, SequencedSet<QuoteMetric> quoteMetrics) {
@@ -43,11 +42,44 @@ public class MetricValuesBuildersDirectorTest {
         Holdings holdings = new MetricValuesBuildersDirector(FAILING_QUOTE_FETCHER)
                 .construct(metrics, openLotsList);
 
-        assertEquals(1, holdings.rows().size());
-        MetricValues pfe = holdings.rows().get(0);
-        assertEquals("PFE", pfe.getSecurityId());
-        assertEquals(List.of(POSITION, COST), pfe.metricList());
-        assertEquals(10, pfe.valueOf(POSITION));
-        assertEquals(openLotsList.get(0).costInCent(), pfe.valueOf(COST));
+        MetricValues expectedPfe = new MetricValues.Builder("PFE")
+                .add(POSITION, 10)
+                .add(COST, openLotsList.get(0).costInCent())
+                .build();
+        assertEquals(List.of(expectedPfe), holdings.rows());
+    }
+
+    @Test
+    public void construct_2_open_lots_then_1_open_lot_again() {
+        final String pfe = "PFE";
+        final String goog = "GOOG";
+        MatchableTrade pfeTrade = new MatchableTrade(LocalDate.of(2025, 5, 1), BUY, pfe, 10, 16000);
+        TradeMatcher tradeMatcher = new TradeMatcher();
+        List<OpenLots> openLotsList = tradeMatcher
+                .matchInFIFO(List.of(
+                        pfeTrade,
+                        new MatchableTrade(LocalDate.of(2025, 5, 2), BUY, goog, 5, 85000)))
+                .openLotsList();
+        SequencedSet<Metric> metrics = new LinkedHashSet<>();
+        metrics.add(POSITION);
+
+        MetricValuesBuildersDirector metricValuesBuildersDirector = new MetricValuesBuildersDirector(FAILING_QUOTE_FETCHER);
+
+        Holdings holdings = metricValuesBuildersDirector.construct(metrics, openLotsList);
+        MetricValues expectedPfe = new MetricValues.Builder(pfe)
+                .add(POSITION, 10)
+                .build();
+        MetricValues expectedGoog = new MetricValues.Builder(goog)
+                .add(POSITION, 5)
+                .build();
+        assertEquals(2, holdings.rows().size());
+        assertEquals(Set.of(expectedPfe, expectedGoog), new HashSet<>(holdings.rows()));
+        //construct for the second time
+        List<OpenLots> secondTimeOpenLotsList = tradeMatcher
+                .matchInFIFO(List.of(pfeTrade)).openLotsList();
+        Holdings secondTimeHoldings = metricValuesBuildersDirector.construct(metrics, secondTimeOpenLotsList);
+        assertEquals(1, secondTimeHoldings.rows().size());
+        assertEquals(Set.of(expectedPfe), new HashSet<>(secondTimeHoldings.rows()));
+
     }
 }

@@ -20,13 +20,11 @@ import static java.util.stream.Collectors.toMap;
 
 
 public class MetricValuesBuildersDirector {
-    private final QuoteFetcher marketQuoteSearchService;
+    private final QuoteFetcher quoteFetcher;
     private SequencedMap<String,Holding> holdings;
-    private final SequencedMap<String, MetricValues.Builder> metricValuesBuilders;
     private List<MetricValues> quoteMetricValuesList;
-    public MetricValuesBuildersDirector(QuoteFetcher marketQuoteSearchService) {
-        this.marketQuoteSearchService = marketQuoteSearchService;
-        this.metricValuesBuilders = new LinkedHashMap<>();
+    public MetricValuesBuildersDirector(QuoteFetcher quoteFetcher) {
+        this.quoteFetcher = quoteFetcher;
 
     }
     public Holdings construct(SequencedSet<Metric> metrics, List<OpenLots> openLotsList) {
@@ -40,7 +38,8 @@ public class MetricValuesBuildersDirector {
                 .allQuoteMetrics();
         final SequencedSet<String> securityIds = holdings.sequencedKeySet();
         quoteMetricValuesList = allQuoteMetrics.isEmpty()
-                ? List.of() : marketQuoteSearchService.fetchAll(securityIds, allQuoteMetrics);
+                ? List.of() : quoteFetcher.fetchAll(securityIds, allQuoteMetrics);
+        SequencedMap<String, MetricValues.Builder> metricValuesBuilders = new LinkedHashMap<>();
         for (Metric metric : metrics) {
             securityIds.forEach(securityId -> {
                 MetricValues.Builder metricValuesBuilder = metricValuesBuilders.computeIfAbsent(securityId, secId -> new MetricValues.Builder(secId));
