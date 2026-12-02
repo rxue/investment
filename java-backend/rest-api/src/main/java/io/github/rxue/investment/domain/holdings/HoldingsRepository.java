@@ -2,7 +2,9 @@ package io.github.rxue.investment.domain.holdings;
 
 import io.github.rxue.investment.portfolio.holdings.Holdings;
 
+import java.util.Optional;
+
 public interface HoldingsRepository {
-    Holdings findById(Long id);
+    Optional<Holdings> findById(Long id);
     void add(Holdings holdings);
 }

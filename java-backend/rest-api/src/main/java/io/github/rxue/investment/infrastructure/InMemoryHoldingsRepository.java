@@ -5,6 +5,7 @@ import io.github.rxue.investment.portfolio.holdings.Holdings;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public class InMemoryHoldingsRepository implements HoldingsRepository {
     private final Map<Long,Holdings> cache;
@@ -14,8 +15,8 @@ public class InMemoryHoldingsRepository implements HoldingsRepository {
     }
 
     @Override
-    public Holdings findById(Long id) {
-        return cache.get(1L);
+    public Optional<Holdings> findById(Long id) {
+        return Optional.ofNullable(cache.get(1L));
     }
 
     @Override

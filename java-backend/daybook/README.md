@@ -51,4 +51,9 @@ Answer: no, it is not 3rd-party authentication but 3rd-party authorization (dele
 ### Java 17 features: classes extending or implementing `sealed class/interface` outside the sealed class itself has to be added to the `permits`
 ### IMPORTANT code review comment on the core module
 Currently in the core module, the transaction and fetch has strong dependency on the Yahoo ticker symbol, which is a tight coupling problem. This will cause difficult maintence of the core module in the long term
+## 20261202
+## Java questions
+* why in Java when overriding `equals`, it is compulsory to overide `hashCode` as well
+* is the contract that is 2 objects are *equal*, they must have the same *hash code*, but not the other way around
+* is there any simple way to implement `equals` and `hashCode`
 
