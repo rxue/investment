@@ -11,7 +11,7 @@ A3=d=AQABBMCQEmsCEKlhPRZh9YeK81JltdWsjvMFEgEBAQHiE2sca_S_ccAB_eMDAA&S=AQAAApJgoZ
 ```
 * `A3` - name of the cookie
 * `d` - the browser identifier
-* `S` - *signature* (given by Yahoo) or *MAC* over `d`. It is used to confirm that `d` was issued by Yahoo
+* `S` - *signature* (given by Yahoo) or *MAC* over `d`. It is used to confirm that `d` was issued by Yahoo, and it has to match a corresponding *crumb*
 
 2. get *crumb* by sending request with the retrieved cookie to http://https://query2.finance.yahoo.com/v1/test/getcrumb
 3. after getting both, use the same http client with the same cookie to send request with the cookie and *crumb*
